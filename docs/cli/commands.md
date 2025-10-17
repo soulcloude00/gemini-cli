@@ -178,6 +178,18 @@ Slash commands provide meta-level control over the CLI itself.
   - **Description:** Show version info. Please share this information when
     filing issues.
 
+## Top-level commands (non-slash)
+
+- **`gemini doctor`**
+  - **Description:** Diagnose environment and configuration issues such as
+    missing tools (Docker/Podman, ripgrep), Node/npm versions, proxy variables,
+    and auth configuration.
+  - **Usage:**
+    - `gemini doctor` prints a human-readable report and exits with non-zero if
+      critical errors are detected.
+    - `gemini doctor --json` prints a JSON object with fields: `ok`,
+      `summary[]`, `details{}`, `warnings[]`, `errors[]`.
+
 - [**`/tools`**](../tools/index.md)
   - **Description:** Display a list of tools that are currently available within
     Gemini CLI.

@@ -256,6 +256,16 @@ gemini
 > Give me a summary of all of the changes that went in yesterday
 ```
 
+### Diagnostics
+
+If something isn't working as expected, run the built-in doctor to diagnose
+common environment and configuration issues:
+
+```bash
+gemini doctor            # human-readable report
+gemini doctor --json     # machine-readable output
+```
+
 ## 📚 Documentation
 
 ### Getting Started

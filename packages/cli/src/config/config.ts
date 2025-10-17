@@ -11,6 +11,7 @@ import yargs from 'yargs/yargs';
 import { hideBin } from 'yargs/helpers';
 import process from 'node:process';
 import { mcpCommand } from '../commands/mcp.js';
+import { doctorCommand } from '../commands/doctor.js';
 import type {
   FileFilteringOptions,
   MCPServerConfig,
@@ -276,8 +277,9 @@ export async function parseArguments(settings: Settings): Promise<CliArgs> {
           return true;
         }),
     )
-    // Register MCP subcommands
-    .command(mcpCommand);
+    // Register top-level subcommands
+    .command(mcpCommand)
+    .command(doctorCommand);
 
   if (settings?.experimental?.extensionManagement ?? true) {
     yargsInstance.command(extensionsCommand);
@@ -300,7 +302,9 @@ export async function parseArguments(settings: Settings): Promise<CliArgs> {
   // and not return to main CLI logic
   if (
     result._.length > 0 &&
-    (result._[0] === 'mcp' || result._[0] === 'extensions')
+    (result._[0] === 'mcp' ||
+      result._[0] === 'extensions' ||
+      result._[0] === 'doctor')
   ) {
     // MCP commands handle their own execution and process exit
     process.exit(0);
